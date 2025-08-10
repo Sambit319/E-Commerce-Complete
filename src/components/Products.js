@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 // import { items } from "./Data";
 import { ToastContainer, toast } from "react-toastify";
+
 function Products({ items, cart, setcart }) {
   const addToCart = (id, price, title, description, imgSrc) => {
     const obj = { id, price, title, description, imgSrc };
@@ -57,9 +58,11 @@ function Products({ items, cart, setcart }) {
                     <strong>Price:</strong> ₹{item.price}
                   </p>
                   <div className="d-flex">
-                    <button className="btn btn-primary flex-fill me-2">
-                      Buy Now
-                    </button>
+                    <a href={item.amazonLink}>
+                      <button className="btn btn-success flex-fill me-2">
+                        Buy Now
+                      </button>
+                    </a>
                     <button
                       className="btn btn-warning flex-fill"
                       onClick={() => {

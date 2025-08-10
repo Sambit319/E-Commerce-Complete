@@ -21,10 +21,10 @@ function NavBar({ setdata, cart }) {
   };
   return (
     <>
-      <header>
+      {location.pathname !== "/" && location.pathname !== "/login" && (
         <div className="nav-bar">
           <Link
-            to="/"
+            to="/products"
             className="brand"
             style={{ outline: "none", textDecoration: "none", color: "white" }}
           >
@@ -53,85 +53,95 @@ function NavBar({ setdata, cart }) {
               </span>
             </button>
           </Link>
+          <Link
+            to="/UserProfile"
+            className="user-profile"
+            style={{ outline: "none", textDecoration: "none", color: "white" }}
+          >
+            <button type="button" className="btn btn-primary" style={{textDecoration: "none"}}>
+              User Profile
+            </button>
+          </Link>
         </div>
-        {location.pathname ==="/" &&(
+      )}
+      <header>
+        {location.pathname !== "/" && location.pathname !== "/login" && location.pathname !=='/UserProfile' && location.pathname !=='/cart' &&(
           <div className="nav-bar-wrapper">
-          <div className="items">Filter by {"->"}</div>
-          <div
-            className="items"
-            onClick={() => {
-              setdata(items);
-            }}
-            style={{ cursor: "pointer" }}
-          >
-            No Filter
+            <div className="items">Filter by {"->"}</div>
+            <div
+              className="items"
+              onClick={() => {
+                setdata(items);
+              }}
+              style={{ cursor: "pointer" }}
+            >
+              No Filter
+            </div>
+            <div
+              className="items"
+              onClick={() => {
+                filterByCategory("mobiles");
+              }}
+              style={{ cursor: "pointer" }}
+            >
+              Mobiles
+            </div>
+            <div
+              className="items"
+              onClick={() => {
+                filterByCategory("laptops");
+              }}
+              style={{ cursor: "pointer" }}
+            >
+              Laptops
+            </div>
+            <div
+              className="items"
+              onClick={() => {
+                filterByCategory("tablets");
+              }}
+              style={{ cursor: "pointer" }}
+            >
+              Tablets
+            </div>
+            <div
+              className="items"
+              onClick={() => {
+                filterByPrice(29999);
+              }}
+              style={{ cursor: "pointer" }}
+            >
+              {">="}29999
+            </div>
+            <div
+              className="items"
+              onClick={() => {
+                filterByPrice(49999);
+              }}
+              style={{ cursor: "pointer" }}
+            >
+              {">="}49999
+            </div>
+            <div
+              className="items"
+              onClick={() => {
+                filterByPrice(69999);
+              }}
+              style={{ cursor: "pointer" }}
+            >
+              {">="}69999
+            </div>
+            <div
+              className="items"
+              onClick={() => {
+                filterByPrice(89999);
+              }}
+              style={{ cursor: "pointer" }}
+            >
+              {">="}89999
+            </div>
           </div>
-          <div
-            className="items"
-            onClick={() => {
-              filterByCategory("mobiles");
-            }}
-            style={{ cursor: "pointer" }}
-          >
-            Mobiles
-          </div>
-          <div
-            className="items"
-            onClick={() => {
-              filterByCategory("laptops");
-            }}
-            style={{ cursor: "pointer" }}
-          >
-            Laptops
-          </div>
-          <div
-            className="items"
-            onClick={() => {
-              filterByCategory("tablets");
-            }}
-            style={{ cursor: "pointer" }}
-          >
-            Tablets
-          </div>
-          <div
-            className="items"
-            onClick={() => {
-              filterByPrice(29999);
-            }}
-            style={{ cursor: "pointer" }}
-          >
-            {">="}29999
-          </div>
-          <div
-            className="items"
-            onClick={() => {
-              filterByPrice(49999);
-            }}
-            style={{ cursor: "pointer" }}
-          >
-            {">="}49999
-          </div>
-          <div
-            className="items"
-            onClick={() => {
-              filterByPrice(69999);
-            }}
-            style={{ cursor: "pointer" }}
-          >
-            {">="}69999
-          </div>
-          <div
-            className="items"
-            onClick={() => {
-              filterByPrice(89999);
-            }}
-            style={{ cursor: "pointer" }}
-          >
-            {">="}89999
-          </div>
-        </div>
         )}
-        
       </header>
     </>
   );

@@ -50,9 +50,14 @@ function Cart({ cart, setcart }) {
                     >
                       ❌ Remove from Cart
                     </button>
-                    <button className="btn btn-warning w-100" style={{ marginTop: "10px" }}>
-                      Checkout
-                    </button>
+
+                    <div className="d-flex m-5">
+                      <a href={item.amazonLink}>
+                        <button className="btn btn-warning flex-fill me-2">
+                          Checkout
+                        </button>
+                      </a>
+                    </div>
                   </div>
                 </div>
               </div>
