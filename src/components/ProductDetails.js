@@ -1,8 +1,8 @@
 import React from 'react';
 import { useParams } from 'react-router-dom';
 import { items } from './Data';
-
-function ProductDetails() {
+import { ToastContainer, toast } from 'react-toastify';
+function ProductDetails({setcart}) {
   const { id } = useParams();
   const product = items.find((item) => item.id === parseInt(id));
   const relatedProducts = items.filter(
@@ -12,8 +12,35 @@ function ProductDetails() {
   if (!product) {
     return <h2 className="text-center my-5 text-danger">Product not found</h2>;
   }
-
+  const addToCart = (id, price, title, description, imgSrc) => {
+      const obj = { id, price, title, description, imgSrc };
+      setcart((prev) => [...prev, obj]);
+      console.log("Added to cart:", obj);
+      toast.success("Item added to cart", {
+        position: "top-right",
+        autoClose: 1500,
+        hideProgressBar: false,
+        closeOnClick: false,
+        pauseOnHover: true,
+        draggable: true,
+        progress: undefined,
+        theme: "dark",
+      });
+    };
   return (
+    <>
+    <ToastContainer
+        position="top-right"
+        autoClose={1500}
+        hideProgressBar={false}
+        newestOnTop={false}
+        closeOnClick={false}
+        rtl={false}
+        pauseOnFocusLoss
+        draggable
+        pauseOnHover
+        theme="dark"
+      />
     <div className="container my-5">
       {/* Product Details */}
       <div className="card shadow-lg p-4 mb-5 rounded text-center">
@@ -29,7 +56,7 @@ function ProductDetails() {
         <p>
           <span className="badge bg-primary">{product.category}</span>
         </p>
-        <button className="btn btn-warning px-4 py-2 mt-3">Add to Cart</button>
+        <button className="btn btn-warning px-4 py-2 mt-3" onClick={()=>{addToCart(product.id, product.price, product.name, product.description, product.imgSrc)}}>Add to Cart</button>
       </div>
 
       {/* Related Products */}
@@ -53,12 +80,13 @@ function ProductDetails() {
               <h5>{item.name}</h5>
               <p className="text-muted">{item.description}</p>
               <h6 className="text-success">₹{item.price}</h6>
-              <button className="btn btn-outline-primary mt-auto">Add to Cart</button>
+              <button className="btn btn-outline-primary mt-auto" onClick={() => addToCart(item.id, item.price, item.name, item.description, item.imgSrc)}>Add to Cart</button>
             </div>
           </div>
         ))}
       </div>
     </div>
+    </>
   );
 }
 

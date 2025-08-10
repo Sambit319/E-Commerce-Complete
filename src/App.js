@@ -16,7 +16,7 @@ function App() {
       <div className="App">
         <Routes>
           <Route path="/" element={<Products cart={cart} setcart={setcart} items={data}/>} />
-          <Route path="/product/:id" element={<ProductDetails />} /> 
+          <Route path="/product/:id" element={<ProductDetails setcart={setcart} />} /> 
           <Route path ="/search/:searchterm" element ={<SearchItem />} />
           <Route path="/cart" element={<Cart cart={cart} setcart={setcart} />} />
         </Routes>
